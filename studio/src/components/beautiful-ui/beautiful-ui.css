@@ -1,0 +1,1455 @@
+.beautiful-ui {
+  /* Compatibility aliases only. The source of truth is BoringUI's global
+     theme, surface, interaction, and status palette. */
+  --ink: var(--foreground);
+  --ink-2: var(--muted-foreground);
+  --ink-3: var(--muted-foreground);
+  --line: var(--border);
+  --line-strong: color-mix(in oklab, var(--foreground) 20%, transparent);
+  --field: var(--accent);
+  --stripe: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --stripe-bg: var(--muted);
+  --hover-2: var(--active);
+
+  --bui-focus: #6b97ff;
+  --bui-focus-ink: color-mix(in srgb, var(--bui-focus) 62%, var(--foreground));
+  --bui-focus-tint: color-mix(in srgb, var(--bui-focus) 15%, var(--background));
+  --green-base: #22c55e;
+  --green: color-mix(in srgb, var(--green-base) 62%, var(--foreground));
+  --green-tint: color-mix(in srgb, var(--green-base) 15%, var(--background));
+  --orange-base: #f97316;
+  --orange: color-mix(in srgb, var(--orange-base) 62%, var(--foreground));
+  --orange-tint: color-mix(in srgb, var(--orange-base) 15%, var(--background));
+  --amber: #f59e0b;
+  --cyan: #06b6d4;
+  --purple: #a855f7;
+  --red: color-mix(in srgb, var(--destructive) 68%, var(--foreground));
+  --red-tint: var(--destructive-light);
+
+  --tooltip-fg: var(--foreground);
+  --tooltip-muted: var(--muted-foreground);
+  --tooltip-border: var(--border);
+
+  --shadow-hairline: var(--shadow-1);
+  --shadow-btn: var(--shadow-2);
+  --shadow-card: var(--shadow-3);
+  --shadow-raised: var(--shadow-4);
+  --shadow-overlay: var(--shadow-5);
+  --shadow-inset-field: inset 0 0 0 1px var(--border);
+
+  /* Size-aware radii. True pills opt into rounded-full explicitly; compact
+     menus and cards must not inherit the app shell's 24px container radius. */
+  --radius-chip: 6px;
+  --radius-control: 8px;
+  --radius-menu: 10px;
+  --radius-card: 12px;
+  --radius-window: 14px;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-link: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.beautiful-ui[data-shape="rounded"] {
+  --radius-chip: 4px;
+  --radius-control: 6px;
+  --radius-menu: 8px;
+  --radius-card: 10px;
+  --radius-window: 12px;
+}
+
+.beautiful-ui :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+.beautiful-ui p {
+  text-wrap: pretty;
+}
+
+.beautiful-ui .font-mono {
+  font-family: var(--font-mono);
+}
+
+.beautiful-ui .font-medium {
+  font-weight: 450;
+  font-variation-settings: "wght" 450;
+}
+
+.beautiful-ui .font-semibold {
+  font-weight: 550;
+  font-variation-settings: "wght" 550;
+}
+
+.beautiful-ui .font-bold {
+  font-weight: 700;
+  font-variation-settings: "wght" 700;
+}
+
+.beautiful-ui ::selection {
+  background: var(--bui-focus-tint);
+  color: var(--ink);
+}
+
+.beautiful-ui button:not(:disabled),
+.beautiful-ui [role="button"]:not([aria-disabled="true"]),
+.beautiful-ui label:has(input),
+.beautiful-ui a {
+  cursor: pointer;
+}
+
+/* Keep text-entry resets below utilities so field surfaces, borders,
+   typography, and deliberate shadows remain owned by each primitive.
+   Native range and discrete controls retain their affordances. */
+@layer base {
+  .beautiful-ui
+    :where(
+      textarea,
+      [contenteditable=""],
+      [contenteditable="true" i],
+      [contenteditable="plaintext-only" i],
+      input:not([type]),
+      input[type="text" i],
+      input[type="search" i],
+      input[type="email" i],
+      input[type="url" i],
+      input[type="tel" i],
+      input[type="password" i],
+      input[type="number" i]
+    ) {
+    -webkit-appearance: none;
+    appearance: none;
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+    font: inherit;
+    color: inherit;
+  }
+
+  .beautiful-ui input[type="number" i] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  .beautiful-ui input[type="number" i]::-webkit-inner-spin-button,
+  .beautiful-ui input[type="number" i]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+  }
+
+  .beautiful-ui input[type="search" i]::-webkit-search-decoration,
+  .beautiful-ui input[type="search" i]::-webkit-search-cancel-button,
+  .beautiful-ui input[type="search" i]::-webkit-search-results-button,
+  .beautiful-ui input[type="search" i]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+}
+
+.beautiful-ui :focus-visible {
+  outline: 1px solid var(--bui-focus);
+  outline-offset: 2px;
+}
+
+/* Standalone text fields retain a neutral focus boundary. Grouped fields
+   delegate it to their surface, without changing fill or corner geometry. */
+.beautiful-ui
+  :is(
+    textarea,
+    [contenteditable=""],
+    [contenteditable="true" i],
+    [contenteditable="plaintext-only" i],
+    input:not([type]),
+    input[type="text" i],
+    input[type="search" i],
+    input[type="email" i],
+    input[type="url" i],
+    input[type="tel" i],
+    input[type="password" i],
+    input[type="number" i]
+  ):focus {
+  outline: 1px solid var(--line-strong);
+  outline-offset: 2px;
+}
+
+/* Preserve the existing native-select exclusion; no primitive uses one. */
+.beautiful-ui select:focus-visible {
+  outline: none;
+  outline-offset: 0;
+}
+
+.beautiful-ui :is([data-bui-input-group], [data-slot="input-group"]):focus-within {
+  outline: 1px solid var(--line-strong);
+  outline-offset: -1px;
+}
+
+.beautiful-ui [data-bui-input-group] [role="slider"]:focus {
+  outline: none;
+  outline-offset: 0;
+}
+
+.beautiful-ui
+  :is([data-bui-input-group], [data-slot="input-group"])
+  :is(
+    textarea,
+    [contenteditable=""],
+    [contenteditable="true" i],
+    [contenteditable="plaintext-only" i],
+    input:not([type]),
+    input[type="text" i],
+    input[type="search" i],
+    input[type="email" i],
+    input[type="url" i],
+    input[type="tel" i],
+    input[type="password" i],
+    input[type="number" i]
+  ) {
+  border: 0;
+  background-color: transparent;
+  box-shadow: none;
+  outline: none;
+  outline-offset: 0;
+}
+
+.beautiful-ui .animated-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.beautiful-ui .animated-underline::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-link);
+}
+
+.beautiful-ui a:hover .animated-underline::after,
+.beautiful-ui a:focus-visible .animated-underline::after {
+  transform: scaleX(1);
+}
+
+.beautiful-ui .primitive-showcase {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .beautiful-ui .primitive-showcase {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .beautiful-ui .primitive-showcase :is(input, textarea, [contenteditable="true"], pre, code) {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+
+  .beautiful-ui .primitive-showcase :is(a, button, [role="button"]) {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .beautiful-ui .primitive-showcase :is(img, svg, canvas) {
+    -webkit-user-drag: none;
+  }
+
+  .beautiful-ui .insight-chart-stage {
+    touch-action: pan-y;
+  }
+}
+
+.beautiful-ui .source-avatar {
+  box-shadow: var(--shadow-1);
+}
+
+.beautiful-ui .primitive-card-pad {
+  padding: 16px;
+}
+
+.beautiful-ui .primitive-card-bar {
+  padding: 12px 16px;
+}
+
+.beautiful-ui .primitive-card-footer {
+  padding: 12px 16px;
+}
+
+.beautiful-ui .primitive-table-cell {
+  padding: 10px 12px;
+}
+
+.beautiful-ui .primitive-icon-button {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control);
+}
+
+@keyframes shimmer-text {
+  from {
+    background-position: 150% center;
+  }
+  to {
+    background-position: -50% center;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.beautiful-ui .home-reveal {
+  will-change: opacity, transform, filter;
+}
+
+.beautiful-ui .sidebar-row {
+  width: 208px;
+  transition-duration: var(--sidebar-copy-duration);
+  transition-timing-function: var(--sidebar-easing);
+}
+
+.beautiful-ui .sidebar-copy {
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    opacity var(--sidebar-copy-duration) ease-out,
+    transform var(--sidebar-copy-duration) var(--sidebar-easing);
+}
+
+.beautiful-ui .sidebar-logo,
+.beautiful-ui .sidebar-collapse-control,
+.beautiful-ui .sidebar-expand-control {
+  transition-duration: var(--sidebar-copy-duration);
+  transition-timing-function: ease-out;
+}
+
+.beautiful-ui .sidebar-expand-control {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.beautiful-ui .sidebar-glide-highlight {
+  right: 8px;
+  left: 8px;
+}
+
+.beautiful-ui [data-sidebar-collapsed="true"] .sidebar-row {
+  width: 36px;
+}
+
+.beautiful-ui [data-sidebar-collapsed="true"] .sidebar-copy {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(calc(var(--sidebar-copy-offset) * -1));
+}
+
+.beautiful-ui [data-sidebar-collapsed="true"] .sidebar-workspace-control {
+  pointer-events: none;
+}
+
+.beautiful-ui [data-sidebar-collapsed="true"] .sidebar-logo,
+.beautiful-ui [data-sidebar-collapsed="true"] .sidebar-collapse-control {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.beautiful-ui [data-sidebar-collapsed="true"] .sidebar-expand-control {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.beautiful-ui [data-sidebar-collapsed="true"] .sidebar-glide-highlight {
+  right: auto;
+  width: 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beautiful-ui .home-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+.beautiful-ui .records-shell {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--records-container-radius, var(--radius-card));
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+}
+
+.beautiful-ui .records-shell.is-fill {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.beautiful-ui .records-shell.is-fill .records-scroll {
+  max-height: none;
+  flex: 1;
+}
+
+.beautiful-ui .records-toolbar {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-bottom: 1px solid color-mix(in oklab, var(--line) 40%, transparent);
+  background: var(--surface);
+}
+
+.beautiful-ui .records-toolbar-left,
+.beautiful-ui .records-toolbar-right,
+.beautiful-ui .records-company-header,
+.beautiful-ui .records-quiet-button,
+.beautiful-ui .records-secondary-button,
+.beautiful-ui .records-primary-button,
+.beautiful-ui .records-select-button,
+.beautiful-ui .records-strength,
+.beautiful-ui .records-link,
+.beautiful-ui .records-add-calculation {
+  display: inline-flex;
+  align-items: center;
+}
+
+.beautiful-ui .records-toolbar-left,
+.beautiful-ui .records-toolbar-right {
+  gap: 4px;
+}
+
+.beautiful-ui .records-toolbar-right {
+  flex-shrink: 0;
+}
+
+.beautiful-ui .records-select-button,
+.beautiful-ui .records-quiet-button,
+.beautiful-ui .records-secondary-button,
+.beautiful-ui .records-primary-button {
+  height: 32px;
+  gap: 7px;
+  border-radius: var(--records-control-radius, var(--radius-control));
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 450;
+  white-space: nowrap;
+  transition:
+    background-color 160ms var(--ease-out-strong),
+    color 160ms var(--ease-out-strong),
+    transform 160ms var(--ease-out-strong),
+    box-shadow 160ms var(--ease-out-strong);
+}
+
+.beautiful-ui .records-select-button {
+  gap: 8px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.beautiful-ui .records-select-button:hover,
+.beautiful-ui .records-quiet-button:hover,
+.beautiful-ui .records-secondary-button:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.beautiful-ui .records-quiet-button {
+  color: var(--ink-2);
+}
+
+.beautiful-ui .records-quiet-button.is-active {
+  background: var(--bui-focus-tint);
+  color: var(--bui-focus-ink);
+}
+
+.beautiful-ui .records-secondary-button {
+  border: 1px solid var(--tooltip-border);
+  color: var(--ink-2);
+  box-shadow: none;
+}
+
+.beautiful-ui .records-primary-button {
+  margin-left: 3px;
+  color: var(--background);
+  background: var(--foreground);
+  box-shadow: none;
+}
+
+.beautiful-ui .records-primary-button:hover {
+  background: color-mix(in oklab, var(--foreground) 90%, transparent);
+}
+
+.beautiful-ui .records-quiet-button:active,
+.beautiful-ui .records-secondary-button:active,
+.beautiful-ui .records-primary-button:active,
+.beautiful-ui .records-select-button:active,
+.beautiful-ui .records-add-calculation:active {
+  transform: scale(0.96);
+}
+
+.beautiful-ui .records-database-icon {
+  display: inline-flex;
+  color: var(--green);
+}
+
+.beautiful-ui .records-filter-wrap {
+  position: relative;
+}
+
+.beautiful-ui .records-filter-dot {
+  width: 5px;
+  height: 5px;
+  margin-left: -2px;
+  border-radius: 99px;
+  background: var(--bui-focus);
+}
+
+.beautiful-ui .records-filter-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 7px);
+  left: 0;
+  width: 190px;
+  padding: 6px;
+  border: 1px solid color-mix(in oklab, var(--line) 40%, transparent);
+  border-radius: var(--records-container-radius, var(--radius-card));
+  background: var(--surface);
+  box-shadow: var(--shadow-overlay);
+  animation: pop-in 160ms var(--ease-out-strong) both;
+  transform-origin: top left;
+}
+
+.beautiful-ui .records-sort-menu {
+  left: -48px;
+}
+
+.beautiful-ui .records-filter-label {
+  padding: 5px 8px 6px;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 450;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.beautiful-ui .records-filter-menu button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 7px;
+  border-radius: var(--records-control-radius, var(--radius-chip));
+  padding: 7px 8px;
+  color: var(--ink-2);
+  font-size: 12px;
+  text-align: left;
+  transition:
+    background-color 120ms ease-out,
+    color 120ms ease-out;
+}
+
+.beautiful-ui .records-filter-menu button:hover,
+.beautiful-ui .records-filter-menu button.is-selected {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.beautiful-ui .records-menu-check {
+  width: 13px;
+  color: var(--bui-focus-ink);
+  font-size: 12px;
+  font-weight: 450;
+  text-align: center;
+}
+
+.beautiful-ui .records-scroll {
+  max-height: 438px;
+  overflow: auto;
+  overscroll-behavior: none;
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-gutter: stable;
+}
+
+.beautiful-ui .records-scroll:focus-visible {
+  outline: 1px solid var(--bui-focus);
+  outline-offset: -2px;
+}
+
+.beautiful-ui .records-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.beautiful-ui .records-grid > .records-table,
+.beautiful-ui .records-pinned-hover {
+  grid-area: 1 / 1;
+}
+
+.beautiful-ui .records-pinned-hover {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  align-self: stretch;
+  overflow: hidden;
+  background: var(--surface);
+  pointer-events: none;
+}
+
+.beautiful-ui .records-table {
+  width: 100%;
+  min-width: 990px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 450;
+  table-layout: fixed;
+}
+
+.beautiful-ui .records-company-col {
+  width: 270px;
+}
+
+.beautiful-ui .records-category-col {
+  width: 275px;
+}
+
+.beautiful-ui .records-last-col {
+  width: 190px;
+}
+
+.beautiful-ui .records-strength-col {
+  width: 210px;
+}
+
+.beautiful-ui .records-link-col {
+  width: 175px;
+}
+
+.beautiful-ui .records-table th,
+.beautiful-ui .records-table td {
+  border-right: 1px solid color-mix(in oklab, var(--line) 40%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--line) 40%, transparent);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.beautiful-ui .records-table tr > :last-child {
+  border-right: 0;
+}
+
+.beautiful-ui .records-table thead th {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  height: 35px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 450;
+}
+
+.beautiful-ui .records-header-cell {
+  padding: 0;
+}
+
+.beautiful-ui .records-resize-handle {
+  position: absolute;
+  z-index: 12;
+  top: 0;
+  right: -6px;
+  width: 12px;
+  height: 100%;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.beautiful-ui .records-resize-handle::after {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 5px;
+  width: 2px;
+  border-radius: 99px;
+  background: var(--bui-focus);
+  content: "";
+  opacity: 0;
+  transform: scaleY(0.65);
+  transition:
+    opacity 120ms ease-out,
+    transform 160ms var(--ease-out-strong);
+}
+
+.beautiful-ui .records-resize-handle:hover::after,
+.beautiful-ui .records-resize-handle:focus-visible::after,
+.beautiful-ui .records-resize-handle.is-resizing::after {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.beautiful-ui .records-header-cell.records-sticky-cell {
+  z-index: 7;
+}
+
+.beautiful-ui .records-header-group,
+.beautiful-ui .records-header-button,
+.beautiful-ui .records-company-header {
+  width: 100%;
+  height: 35px;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.beautiful-ui .records-company-header {
+  padding-left: 6px;
+}
+
+.beautiful-ui .records-header-button {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  color: var(--ink-2);
+  text-align: left;
+  transition:
+    background-color 120ms ease-out,
+    color 120ms ease-out;
+}
+
+.beautiful-ui .records-header-button:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.beautiful-ui .records-header-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--ink-3);
+}
+
+.beautiful-ui .records-sort {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--records-control-radius, var(--radius-control));
+  opacity: 0;
+  transition:
+    opacity 120ms ease-out,
+    transform 160ms var(--ease-out-strong);
+}
+
+.beautiful-ui .records-header-group:hover .records-sort,
+.beautiful-ui .records-sort:focus-visible,
+.beautiful-ui .records-sort.is-visible {
+  opacity: 1;
+}
+
+.beautiful-ui .records-company-header {
+  display: flex;
+}
+
+.beautiful-ui .records-company-header > span:not(.records-checkbox-box) {
+  white-space: nowrap;
+}
+
+.beautiful-ui .records-add-field {
+  display: inline-flex;
+  margin-left: auto;
+  color: var(--ink-3);
+  opacity: 0;
+  transition:
+    opacity 120ms ease-out,
+    color 120ms ease-out;
+}
+
+.beautiful-ui .records-company-header:hover .records-add-field,
+.beautiful-ui .records-add-field:focus-visible {
+  opacity: 1;
+}
+
+.beautiful-ui .records-add-field:hover {
+  color: var(--ink);
+}
+
+.beautiful-ui .records-checkbox {
+  position: relative;
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--records-checkbox-radius, var(--radius-chip));
+}
+
+.beautiful-ui .records-checkbox input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.beautiful-ui .records-checkbox-box {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--records-checkbox-radius, var(--radius-chip));
+  color: var(--foreground);
+  background: var(--background);
+  transition:
+    border-color 160ms ease-out,
+    background-color 160ms ease-out,
+    box-shadow 160ms ease-out,
+    transform 160ms var(--ease-out-strong);
+}
+
+.beautiful-ui .records-checkbox:hover .records-checkbox-box {
+  border-color: var(--border);
+  background: var(--hover);
+}
+
+.beautiful-ui .records-checkbox:active .records-checkbox-box {
+  transform: scale(0.96);
+}
+
+.beautiful-ui .records-checkbox input:focus-visible + .records-checkbox-box {
+  outline: 1px solid var(--bui-focus);
+  outline-offset: 2px;
+}
+
+.beautiful-ui .records-checkbox-box.is-active {
+  border-color: var(--bui-focus-ink);
+  color: var(--background);
+  background: var(--bui-focus);
+  box-shadow: none;
+}
+
+.beautiful-ui .records-checkbox-dash {
+  width: 8px;
+  height: 1.5px;
+  border-radius: 99px;
+  background: var(--background);
+}
+
+.beautiful-ui .records-cell {
+  height: 35px;
+  padding: 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.beautiful-ui .records-sticky-cell {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  isolation: isolate;
+  background-clip: padding-box;
+  background: var(--surface);
+  box-shadow: 10px 0 16px -18px color-mix(in srgb, var(--foreground) 20%, transparent);
+}
+
+.beautiful-ui .records-company-cell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 6px;
+  overflow: hidden;
+}
+
+.beautiful-ui .records-row > .records-cell {
+  background: transparent;
+  transition:
+    background-color 120ms ease-out,
+    color 120ms ease-out,
+    border-bottom-color 80ms ease-out;
+}
+
+.beautiful-ui .records-row > .records-cell:not(.records-sticky-cell) {
+  position: relative;
+  z-index: 1;
+}
+
+.beautiful-ui .records-row[data-fluid-hover-active] > .records-cell,
+.beautiful-ui .records-row:has(+ .records-row[data-fluid-hover-active]) > .records-cell,
+.beautiful-ui
+  .records-table
+  thead:has(+ tbody > .records-row:first-child[data-fluid-hover-active])
+  th {
+  border-bottom-color: transparent;
+}
+
+.beautiful-ui .records-row.is-selected > .records-cell {
+  background: color-mix(in srgb, var(--bui-focus) 7%, transparent);
+}
+
+.beautiful-ui .records-rownum {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.beautiful-ui .records-row .records-checkbox {
+  display: inline-flex;
+}
+
+.beautiful-ui .records-table th.is-colsel {
+  background: color-mix(in srgb, var(--bui-focus) 8%, var(--surface));
+  box-shadow: inset 0 2px 0 var(--bui-focus);
+}
+
+.beautiful-ui th.is-colsel .records-header-button,
+.beautiful-ui th.is-colsel .records-company-header,
+.beautiful-ui th.is-colsel .records-header-icon {
+  color: var(--bui-focus-ink);
+}
+
+.beautiful-ui .records-table td.is-colsel {
+  background: color-mix(in srgb, var(--bui-focus) 4%, transparent);
+}
+
+.beautiful-ui .records-row[data-fluid-hover-active] > td.is-colsel {
+  background: color-mix(in srgb, var(--bui-focus) 8%, transparent);
+}
+
+.beautiful-ui .records-row.is-selected > td.is-colsel {
+  background: color-mix(in srgb, var(--bui-focus) 10%, transparent);
+}
+
+.beautiful-ui .records-calc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.beautiful-ui .records-pulse {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--bui-focus);
+  animation: records-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes records-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.beautiful-ui .records-company-mark {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--records-chip-radius, var(--radius-chip));
+  color: var(--ink-2);
+  background: var(--field);
+  font-size: 10px;
+  font-weight: 450;
+}
+
+.beautiful-ui .records-company-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 450;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.beautiful-ui .records-company-name.has-link:hover,
+.beautiful-ui .records-company-name.has-link:focus-visible {
+  color: var(--bui-focus-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.beautiful-ui .records-tags {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.beautiful-ui .records-tags-measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: max-content;
+  gap: 4px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.beautiful-ui .records-tags-measure > span {
+  display: inline-flex;
+}
+
+.beautiful-ui .records-tag {
+  display: inline-flex;
+  height: 23px;
+  max-width: 115px;
+  align-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--records-chip-radius, var(--radius-control));
+  padding: 0 7px;
+  color: color-mix(in srgb, var(--tag-base) 58%, var(--foreground));
+  background: color-mix(in srgb, var(--tag-base) 15%, var(--background));
+  font-size: 13px;
+  font-weight: 450;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.beautiful-ui .records-more-tag {
+  display: inline-flex;
+  height: 23px;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: var(--records-chip-radius, var(--radius-chip));
+  padding: 0 7px;
+  color: var(--ink-3);
+  background: var(--inset);
+  font-size: 11px;
+  font-weight: 450;
+}
+
+.beautiful-ui .records-muted {
+  color: var(--ink-3);
+}
+
+.beautiful-ui .records-strength {
+  gap: 8px;
+  color: var(--ink-2);
+}
+
+.beautiful-ui .records-strength-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+}
+
+.beautiful-ui .records-link {
+  max-width: 100%;
+  gap: 5px;
+  overflow: hidden;
+  color: var(--bui-focus-ink);
+  text-overflow: ellipsis;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+  transition:
+    color 120ms ease-out,
+    text-decoration-color 120ms ease-out;
+}
+
+.beautiful-ui .records-link-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.beautiful-ui .records-link svg {
+  flex-shrink: 0;
+}
+
+.beautiful-ui .records-link:hover,
+.beautiful-ui .records-link:focus-visible {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.beautiful-ui .records-table tfoot td {
+  position: sticky;
+  z-index: 4;
+  bottom: 0;
+  height: 35px;
+  background: var(--inset);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1;
+}
+
+.beautiful-ui .records-table tfoot .records-sticky-cell {
+  z-index: 6;
+  background: var(--inset);
+}
+
+.beautiful-ui .records-table tfoot tr:last-child td {
+  border-bottom: 0;
+}
+
+.beautiful-ui .records-calculation-label {
+  color: var(--ink-2);
+  font-weight: 450;
+}
+
+.beautiful-ui .records-footer-value {
+  display: inline-flex;
+  height: 35px;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.beautiful-ui .records-calculation-number {
+  margin-right: 3px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.beautiful-ui .records-add-calculation {
+  height: 35px;
+  gap: 6px;
+  color: var(--ink-3);
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1;
+  transition:
+    color 120ms ease-out,
+    transform 160ms var(--ease-out-strong);
+}
+
+.beautiful-ui .records-add-calculation:hover {
+  color: var(--ink);
+}
+
+.beautiful-ui .records-average {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+}
+
+.beautiful-ui .records-calculation-row-secondary td {
+  position: sticky;
+  bottom: 35px;
+  background: color-mix(in srgb, var(--inset) 70%, var(--surface));
+}
+
+.beautiful-ui .records-calculation-row-secondary .records-sticky-cell {
+  position: sticky;
+  background: color-mix(in srgb, var(--inset) 70%, var(--surface));
+}
+
+.beautiful-ui .records-footer {
+  display: flex;
+  min-height: 35px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.beautiful-ui .records-footer strong {
+  color: var(--ink-2);
+  font-weight: 450;
+}
+
+.beautiful-ui .records-footer-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+
+.beautiful-ui .records-shell:hover .records-footer-hint {
+  opacity: 1;
+}
+
+.beautiful-ui .records-scroll-cue {
+  display: inline-flex;
+  color: var(--ink-3);
+}
+
+@media (max-width: 640px) {
+  .beautiful-ui .records-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .beautiful-ui .records-toolbar-left,
+  .beautiful-ui .records-toolbar-right {
+    width: 100%;
+  }
+
+  .beautiful-ui .records-toolbar-right {
+    justify-content: flex-end;
+  }
+
+  .beautiful-ui .records-footer-hint {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .beautiful-ui .records-header-button:hover {
+    background: transparent;
+    color: var(--ink-2);
+  }
+}
+
+.beautiful-ui .filter-status-todo,
+.beautiful-ui .filter-status-progress,
+.beautiful-ui .filter-status-done {
+  border: 1px solid transparent;
+}
+
+.beautiful-ui .insight-chart-stage {
+  overflow: hidden;
+}
+
+.beautiful-ui .insight-chart-cursor {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ink);
+  opacity: 0.26;
+  pointer-events: none;
+}
+
+.beautiful-ui .insight-chart-tooltip-anchor {
+  position: absolute;
+  z-index: 5;
+  top: 8px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.beautiful-ui .insight-chart-tooltip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  color: var(--tooltip-fg);
+  background: var(--tooltip-bg);
+  box-shadow: var(--shadow-overlay);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.beautiful-ui .insight-chart-tooltip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.beautiful-ui .insight-chart-tooltip-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+}
+
+.beautiful-ui .filter-status-todo {
+  --tag-base: #f97316;
+}
+
+.beautiful-ui .filter-status-progress {
+  --tag-base: #06b6d4;
+}
+
+.beautiful-ui .filter-status-done {
+  --tag-base: #22c55e;
+}
+
+.beautiful-ui .filter-status-todo,
+.beautiful-ui .filter-status-progress,
+.beautiful-ui .filter-status-done {
+  color: color-mix(in srgb, var(--tag-base) 72%, var(--foreground));
+  background: color-mix(in srgb, var(--tag-base) 15%, var(--background));
+  border-color: color-mix(in srgb, var(--tag-base) 28%, var(--background));
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.beautiful-ui .stream-tail {
+  filter: blur(1.6px);
+  -webkit-mask-image: linear-gradient(to right, black 20%, rgb(0 0 0 / 0.2));
+  mask-image: linear-gradient(to right, black 20%, rgb(0 0 0 / 0.2));
+}
+
+.beautiful-ui .stream-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 1.5px;
+  translate: 0 -0.5px;
+  border-radius: 1px;
+  background: var(--ink);
+  vertical-align: text-bottom;
+  animation: caret-blink 1s step-end infinite;
+}
+
+.beautiful-ui .stream-caret.is-streaming {
+  animation: none;
+}
+
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beautiful-ui .stream-caret {
+    animation: none;
+  }
+
+  .beautiful-ui .stream-tail {
+    filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+.beautiful-ui .records-filter-menu,
+.beautiful-ui .insight-chart-tooltip {
+  transform-origin: top left;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pixel-on {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  18%,
+  42% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beautiful-ui *,
+  .beautiful-ui *::before,
+  .beautiful-ui *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.beautiful-ui .records-header-group {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+}
