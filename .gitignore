@@ -11,3 +11,4 @@ workspaces/
 *.sqlite
 .deopt/
 bench/
+*.egg-info/
