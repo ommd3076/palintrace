@@ -1,0 +1,197 @@
+{
+  "task_id": "T03",
+  "app": "http://127.0.0.1:60495",
+  "created_at": "2026-12-17T11:17:32Z",
+  "steps": [
+    {
+      "action": {
+        "type": "click",
+        "target": "e6",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e6",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e6",
+          "expected": "Marcus Lee"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e4",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e4",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e4",
+          "expected": "Vitals"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3/vitals(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "type",
+        "target": "e12",
+        "value": "132"
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3/vitals(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e12",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e12",
+          "expected": "Systolic"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3/vitals(?:[?#]|$)"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Systolic\"",
+          "expected": "132"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "type",
+        "target": "e13",
+        "value": "84"
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3/vitals(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e13",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e13",
+          "expected": "Diastolic"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3/vitals(?:[?#]|$)"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Diastolic\"",
+          "expected": "84"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e14",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3/vitals(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e14",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e14",
+          "expected": "Save"
+        },
+        {
+          "kind": "exists",
+          "target": "heading \"Marcus Lee\"",
+          "expected": ""
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Systolic\"",
+          "expected": "132"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Diastolic\"",
+          "expected": "84"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3/vitals(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "status \"Saved\"",
+          "expected": ""
+        }
+      ],
+      "irreversible": true
+    }
+  ]
+}

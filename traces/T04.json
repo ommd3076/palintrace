@@ -1,0 +1,239 @@
+{
+  "task_id": "T04",
+  "app": "http://127.0.0.1:56972",
+  "created_at": "2026-12-17T11:17:35Z",
+  "steps": [
+    {
+      "action": {
+        "type": "click",
+        "target": "e10",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e10",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e10",
+          "expected": "Grace Okafor"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/7(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e5",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/7(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e5",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e5",
+          "expected": "Appointments"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/7/appointments(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "type",
+        "target": "e12",
+        "value": "2027-01-15"
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/7/appointments(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e12",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e12",
+          "expected": "Date"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/7/appointments(?:[?#]|$)"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Date\"",
+          "expected": "2027-01-15"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "type",
+        "target": "e13",
+        "value": "10:30"
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/7/appointments(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e13",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e13",
+          "expected": "Time"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/7/appointments(?:[?#]|$)"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Time\"",
+          "expected": "10:30"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "type",
+        "target": "e14",
+        "value": "Follow-up"
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/7/appointments(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e14",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e14",
+          "expected": "Reason"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/7/appointments(?:[?#]|$)"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Reason\"",
+          "expected": "Follow-up"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e15",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/7/appointments(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e15",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e15",
+          "expected": "Save"
+        },
+        {
+          "kind": "exists",
+          "target": "heading \"Grace Okafor\"",
+          "expected": ""
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Date\"",
+          "expected": "2027-01-15"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Time\"",
+          "expected": "10:30"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Reason\"",
+          "expected": "Follow-up"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/7/appointments(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "status \"Saved\"",
+          "expected": ""
+        }
+      ],
+      "irreversible": true
+    }
+  ]
+}

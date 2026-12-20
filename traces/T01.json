@@ -1,0 +1,39 @@
+{
+  "task_id": "T01",
+  "app": "http://127.0.0.1:57520",
+  "created_at": "2026-12-17T11:17:25Z",
+  "steps": [
+    {
+      "action": {
+        "type": "click",
+        "target": "e8",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e8",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e8",
+          "expected": "Priya Raman"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/5(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    }
+  ]
+}
