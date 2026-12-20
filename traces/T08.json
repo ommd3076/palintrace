@@ -1,0 +1,160 @@
+{
+  "task_id": "T08",
+  "app": "http://127.0.0.1:60763",
+  "created_at": "2026-12-17T11:17:49Z",
+  "steps": [
+    {
+      "action": {
+        "type": "click",
+        "target": "e4",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e4",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e4",
+          "expected": "Ana Silva"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e9",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e9",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e9",
+          "expected": "Contact"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1/contact(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "type",
+        "target": "e11",
+        "value": "555-0199"
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1/contact(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e11",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e11",
+          "expected": "Phone"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1/contact(?:[?#]|$)"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Phone\"",
+          "expected": "555-0199"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e13",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1/contact(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e13",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e13",
+          "expected": "Save"
+        },
+        {
+          "kind": "exists",
+          "target": "heading \"Ana Silva\"",
+          "expected": ""
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Phone\"",
+          "expected": "555-0199"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Email\"",
+          "expected": "ana.silva@example.com"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1/contact(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "status \"Saved\"",
+          "expected": ""
+        }
+      ],
+      "irreversible": true
+    }
+  ]
+}

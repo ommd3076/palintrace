@@ -1,0 +1,229 @@
+{
+  "task_id": "T10",
+  "app": "http://127.0.0.1:64615",
+  "created_at": "2026-12-17T11:17:56Z",
+  "steps": [
+    {
+      "action": {
+        "type": "click",
+        "target": "e11",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e11",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e11",
+          "expected": "Daniel Kim"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/8(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e7",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/8(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e7",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e7",
+          "expected": "Labs"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/8/labs(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e11",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/8/labs(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e11",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e11",
+          "expected": "Review HbA1c"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/labs/1/review(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "type",
+        "target": "e11",
+        "value": "Dr. Rao"
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/labs/1/review(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e11",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e11",
+          "expected": "Reviewed by"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/labs/1/review(?:[?#]|$)"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Reviewed by\"",
+          "expected": "Dr. Rao"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "type",
+        "target": "e12",
+        "value": "Within target"
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/labs/1/review(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e12",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e12",
+          "expected": "Comment"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/labs/1/review(?:[?#]|$)"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Comment\"",
+          "expected": "Within target"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e13",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/labs/1/review(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e13",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e13",
+          "expected": "Save"
+        },
+        {
+          "kind": "exists",
+          "target": "heading \"Daniel Kim\"",
+          "expected": ""
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Reviewed by\"",
+          "expected": "Dr. Rao"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Comment\"",
+          "expected": "Within target"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/8/labs(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "status \"Saved\"",
+          "expected": ""
+        }
+      ],
+      "irreversible": true
+    }
+  ]
+}

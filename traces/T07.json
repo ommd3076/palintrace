@@ -1,0 +1,187 @@
+{
+  "task_id": "T07",
+  "app": "http://127.0.0.1:54322",
+  "created_at": "2026-12-17T11:17:46Z",
+  "steps": [
+    {
+      "action": {
+        "type": "click",
+        "target": "e8",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e8",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e8",
+          "expected": "Priya Raman"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/5(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e6",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/5(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e6",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e6",
+          "expected": "Medications"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/5/medications(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e11",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/5/medications(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e11",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e11",
+          "expected": "Stop Lisinopril"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/medications/1/stop(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "type",
+        "target": "e11",
+        "value": "Cough"
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/medications/1/stop(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e11",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e11",
+          "expected": "Reason"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/medications/1/stop(?:[?#]|$)"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Reason\"",
+          "expected": "Cough"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e12",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/medications/1/stop(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e12",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e12",
+          "expected": "Save"
+        },
+        {
+          "kind": "exists",
+          "target": "heading \"Priya Raman\"",
+          "expected": ""
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Reason\"",
+          "expected": "Cough"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/5/medications(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "status \"Saved\"",
+          "expected": ""
+        }
+      ],
+      "irreversible": true
+    }
+  ]
+}
