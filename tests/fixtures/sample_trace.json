@@ -1,0 +1,55 @@
+{
+  "task_id": "T02",
+  "app": "mock-ehr",
+  "created_at": "2026-12-17T10:00:00Z",
+  "steps": [
+    {
+      "action": { "type": "click", "target": "link \"Allergies\"", "value": null },
+      "pre": [],
+      "post": [
+        { "kind": "url_matches", "target": "", "expected": "/patients/1/allergies$" }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": { "type": "type", "target": "textbox \"Substance\"", "value": "Penicillin" },
+      "pre": [],
+      "post": [
+        { "kind": "field_value", "target": "textbox \"Substance\"", "expected": "Penicillin" }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": { "type": "type", "target": "textbox \"Reaction\"", "value": "Hives" },
+      "pre": [
+        { "kind": "field_value", "target": "textbox \"Substance\"", "expected": "Penicillin" }
+      ],
+      "post": [
+        { "kind": "field_value", "target": "textbox \"Reaction\"", "expected": "Hives" }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": { "type": "select", "target": "combobox \"Severity\"", "value": "Severe" },
+      "pre": [
+        { "kind": "field_value", "target": "combobox \"Severity\"", "expected": "Mild" }
+      ],
+      "post": [
+        { "kind": "field_value", "target": "combobox \"Severity\"", "expected": "Severe" }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": { "type": "click", "target": "button \"Save\"", "value": null },
+      "pre": [
+        { "kind": "field_value", "target": "textbox \"Substance\"", "expected": "Penicillin" },
+        { "kind": "field_value", "target": "textbox \"Reaction\"", "expected": "Hives" },
+        { "kind": "field_value", "target": "combobox \"Severity\"", "expected": "Severe" }
+      ],
+      "post": [
+        { "kind": "url_matches", "target": "", "expected": "/patients/1/allergies\\?saved=1$" }
+      ],
+      "irreversible": true
+    }
+  ]
+}
