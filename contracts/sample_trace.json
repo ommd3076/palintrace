@@ -1,0 +1,239 @@
+{
+  "task_id": "T02",
+  "app": "http://127.0.0.1:55223",
+  "created_at": "2026-12-17T11:17:28Z",
+  "steps": [
+    {
+      "action": {
+        "type": "click",
+        "target": "e4",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e4",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e4",
+          "expected": "Ana Silva"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e3",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e3",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e3",
+          "expected": "Allergies"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1/allergies(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "type",
+        "target": "e12",
+        "value": "Penicillin"
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1/allergies(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e12",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e12",
+          "expected": "Substance"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1/allergies(?:[?#]|$)"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Substance\"",
+          "expected": "Penicillin"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "type",
+        "target": "e13",
+        "value": "Hives"
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1/allergies(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e13",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e13",
+          "expected": "Reaction"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1/allergies(?:[?#]|$)"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Reaction\"",
+          "expected": "Hives"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "select",
+        "target": "e14",
+        "value": "Severe"
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1/allergies(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e14",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e14",
+          "expected": "Severity"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1/allergies(?:[?#]|$)"
+        },
+        {
+          "kind": "field_value",
+          "target": "combobox \"Severity\"",
+          "expected": "Severe"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e15",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1/allergies(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e15",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e15",
+          "expected": "Save"
+        },
+        {
+          "kind": "exists",
+          "target": "heading \"Ana Silva\"",
+          "expected": ""
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Substance\"",
+          "expected": "Penicillin"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Reaction\"",
+          "expected": "Hives"
+        },
+        {
+          "kind": "field_value",
+          "target": "combobox \"Severity\"",
+          "expected": "Severe"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/1/allergies(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "status \"Saved\"",
+          "expected": ""
+        }
+      ],
+      "irreversible": true
+    }
+  ]
+}
