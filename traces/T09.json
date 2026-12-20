@@ -1,0 +1,197 @@
+{
+  "task_id": "T09",
+  "app": "http://127.0.0.1:53339",
+  "created_at": "2026-12-17T11:17:53Z",
+  "steps": [
+    {
+      "action": {
+        "type": "click",
+        "target": "e6",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e6",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e6",
+          "expected": "Marcus Lee"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e8",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e8",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e8",
+          "expected": "Notes"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3/notes(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "type",
+        "target": "e12",
+        "value": "Sleep follow-up"
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3/notes(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e12",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e12",
+          "expected": "Title"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3/notes(?:[?#]|$)"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Title\"",
+          "expected": "Sleep follow-up"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "type",
+        "target": "e13",
+        "value": "Patient reports improved sleep."
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3/notes(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e13",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e13",
+          "expected": "Note"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3/notes(?:[?#]|$)"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Note\"",
+          "expected": "Patient reports improved sleep."
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e14",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3/notes(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e14",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e14",
+          "expected": "Save"
+        },
+        {
+          "kind": "exists",
+          "target": "heading \"Marcus Lee\"",
+          "expected": ""
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Title\"",
+          "expected": "Sleep follow-up"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Note\"",
+          "expected": "Patient reports improved sleep."
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/3/notes(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "status \"Saved\"",
+          "expected": ""
+        }
+      ],
+      "irreversible": true
+    }
+  ]
+}

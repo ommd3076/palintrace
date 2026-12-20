@@ -1,0 +1,239 @@
+{
+  "task_id": "T06",
+  "app": "http://127.0.0.1:56803",
+  "created_at": "2026-12-17T11:17:42Z",
+  "steps": [
+    {
+      "action": {
+        "type": "click",
+        "target": "e9",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e9",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e9",
+          "expected": "Tom\u00e1s Ortega"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/6(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e6",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/6(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e6",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e6",
+          "expected": "Medications"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/6/medications(?:[?#]|$)"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "type",
+        "target": "e12",
+        "value": "Metformin"
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/6/medications(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e12",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e12",
+          "expected": "Medication"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/6/medications(?:[?#]|$)"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Medication\"",
+          "expected": "Metformin"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "type",
+        "target": "e13",
+        "value": "500 mg"
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/6/medications(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e13",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e13",
+          "expected": "Dose"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/6/medications(?:[?#]|$)"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Dose\"",
+          "expected": "500 mg"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "type",
+        "target": "e14",
+        "value": "Twice daily"
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/6/medications(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e14",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e14",
+          "expected": "Frequency"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/6/medications(?:[?#]|$)"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Frequency\"",
+          "expected": "Twice daily"
+        }
+      ],
+      "irreversible": false
+    },
+    {
+      "action": {
+        "type": "click",
+        "target": "e15",
+        "value": null
+      },
+      "pre": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/6/medications(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "e15",
+          "expected": ""
+        },
+        {
+          "kind": "text_equals",
+          "target": "e15",
+          "expected": "Save"
+        },
+        {
+          "kind": "exists",
+          "target": "heading \"Tom\u00e1s Ortega\"",
+          "expected": ""
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Medication\"",
+          "expected": "Metformin"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Dose\"",
+          "expected": "500 mg"
+        },
+        {
+          "kind": "field_value",
+          "target": "textbox \"Frequency\"",
+          "expected": "Twice daily"
+        }
+      ],
+      "post": [
+        {
+          "kind": "url_matches",
+          "target": "",
+          "expected": "/patients/6/medications(?:[?#]|$)"
+        },
+        {
+          "kind": "exists",
+          "target": "status \"Saved\"",
+          "expected": ""
+        }
+      ],
+      "irreversible": true
+    }
+  ]
+}
