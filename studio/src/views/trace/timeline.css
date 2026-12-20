@@ -1,0 +1,27 @@
+.timeline-node {
+  outline: none;
+  cursor: pointer;
+}
+
+.timeline-node:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .timeline-enter {
+    animation: timeline-enter 150ms ease-out both;
+  }
+}
+
+@keyframes timeline-enter {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
