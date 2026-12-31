@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from deopt.schema import Drift, Mode, Outcome, RunEvent, RunnerState, RunResult, Trace
 from deopt.store import TraceStore
 
@@ -42,3 +44,14 @@ def test_run_store_round_trip(tmp_path: Path) -> None:
     assert loaded[0] == result
     assert loaded[1] == [event]
     assert store.list_runs() == [result]
+
+
+@pytest.mark.parametrize("bad_id", ["", "../escape", "..\\escape", "a/b", "a\\b", "x\x00y"])
+def test_store_rejects_invalid_identifiers(tmp_path: Path, bad_id: str) -> None:
+    store = TraceStore(tmp_path)
+    with pytest.raises(ValueError):
+        store.load(bad_id)
+    with pytest.raises(ValueError):
+        store.delete(bad_id)
+    with pytest.raises(ValueError):
+        store.load_run(bad_id)
