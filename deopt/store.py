@@ -23,11 +23,20 @@ class TraceStore:
     def runs_dir(self) -> Path:
         return self.root / "runs"
 
+    def _safe_json_path(self, directory: Path, identifier: str, label: str) -> Path:
+        if not identifier or "/" in identifier or "\\" in identifier or ".." in identifier or "\x00" in identifier:
+            raise ValueError(f"invalid {label}: {identifier!r}")
+        base = directory.resolve()
+        candidate = (base / f"{identifier}.json").resolve()
+        if candidate.parent != base:
+            raise ValueError(f"invalid {label}: {identifier!r}")
+        return candidate
+
     def _trace_path(self, task_id: str) -> Path:
-        return self.traces_dir / f"{task_id}.json"
+        return self._safe_json_path(self.traces_dir, task_id, "task_id")
 
     def _run_path(self, run_id: str) -> Path:
-        return self.runs_dir / f"{run_id}.json"
+        return self._safe_json_path(self.runs_dir, run_id, "run_id")
 
     def save(self, trace: Trace) -> Path:
         self.traces_dir.mkdir(parents=True, exist_ok=True)
